@@ -3,12 +3,13 @@
 {% block title %}Tutorial Flask: Miniblog{% endblock %}
 
 {% block content %}
-    <ul>
+    <ul class="post-list">
     {% for post in post_pagination.items %}
-        <li>
+        <li class="post-card">
             <a href="{{ url_for('public.show_post', slug=post.title_slug) }}">
-                {{ post.title }} <span class="blogDate">({{ post.created|datetime }})</span>
+                {{ post.title }}
             </a>
+            <span class="blogDate">{{ post.created|datetime }}</span>
         </li>
     {% else %}
         <li>No hay entradas</li>
